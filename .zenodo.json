@@ -1,0 +1,17 @@
+{
+  "title": "Machine-Learning Land Valuation and Decision Support System for Trabzon",
+  "upload_type": "software",
+  "description": "<p>CME434 Geographic Information Systems, Karabük University. Land value (TL/m²) prediction for Ortahisar, Akçaabat and Yomra (Trabzon) with Random Forest, XGBoost and LightGBM, spatial block cross-validation, SHAP, a 30 m land value map and a Streamlit web GIS decision support system.</p><p><b>Supervisor: Dr. Öğr. Üyesi Sohaib K. M. Abujayyab</b></p>",
+  "creators": [
+    {"name": "Öz, Sena", "affiliation": "Karabük University"},
+    {"name": "Baran, Sudenas", "affiliation": "Karabük University"},
+    {"name": "Kaya, Zeynep Selin", "affiliation": "Karabük University"}
+  ],
+  "contributors": [
+    {"name": "Abujayyab, Sohaib K. M.", "affiliation": "Karabük University", "type": "Supervisor"}
+  ],
+  "notes": "Supervisor: Dr. Öğr. Üyesi Sohaib K. M. Abujayyab",
+  "keywords": ["land valuation", "GIS", "machine learning", "XGBoost", "SHAP", "Google Earth Engine", "Trabzon", "spatial cross-validation", "decision support system"],
+  "license": "MIT",
+  "language": "eng"
+}

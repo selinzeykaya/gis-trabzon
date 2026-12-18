@@ -1,0 +1,22 @@
+# --- PRIVATE: listing numbers, URLs, parcel ids (report appendix only, never on GitHub/Zenodo)
+data/private/
+veri_ham/
+*GIZLI*
+
+# environment / caches
+.venv/
+.pipcache/
+data/cache/
+app/static/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# large intermediate files that can be re-created
+data/layers/rasters/worldcover_10m.tif
+*.aux.xml
+qgis/onizleme.png
+
+# Earth Engine credentials are never stored in the repo
+.config/
+credentials
