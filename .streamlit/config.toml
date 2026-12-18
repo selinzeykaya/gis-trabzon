@@ -1,0 +1,27 @@
+[server]
+headless = true
+maxUploadSize = 50
+# app/static/*.png (map rasters) are linked from the map instead of embedded
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+# Trabzon: Karadeniz mavisi + çay / yayla yeşili
+base = "light"
+primaryColor = "#0b7a45"
+backgroundColor = "#f3faf6"
+secondaryBackgroundColor = "#e2f3ea"
+textColor = "#10303b"
+linkColor = "#0a6fa8"
+borderColor = "#cfe6dc"
+baseRadius = "large"
+font = "'Plus Jakarta Sans':https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap, sans-serif"
+headingFont = "Outfit:https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&display=swap, sans-serif"
+headingFontWeights = [800, 700, 700, 600, 600, 600]
+baseFontSize = 14
+headingFontSizes = ["1.8rem", "1.45rem", "1.2rem", "1.05rem", "0.95rem", "0.85rem"]
+
+[client]
+toolbarMode = "minimal"
