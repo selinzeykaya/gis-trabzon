@@ -1,0 +1,42 @@
+<section id="code-layers">
+<p class="eyebrow">From our code</p>
+<h2>Layers are downloaded by script, not by hand</h2>
+<div class="row grow" style="gap:40px;align-items:stretch">
+<div class="grow" style="min-width:0">
+<p class="codebar">src/gee_export.py</p>
+<pre class="code">s2 = (ee.ImageCollection(
+          "COPERNICUS/S2_SR_HARMONIZED")
+      .filterBounds(region)
+      .filterDate(S2_START, S2_END)
+      .filter(ee.Filter.lt(
+          "CLOUDY_PIXEL_PERCENTAGE", 30))
+      .map(mask_s2).median())
+ndvi = s2.normalizedDifference(["B8", "B4"])
+ndbi = s2.normalizedDifference(["B11", "B8"])
+
+dem   = ee.ImageCollection(
+          "COPERNICUS/DEM/GLO30")...
+slope = ee.Terrain.slope(dem)
+viirs = ee.ImageCollection(
+          "NOAA/VIIRS/DNB/ANNUAL_V22")...</pre>
+</div>
+<div class="grow" style="min-width:0">
+<p class="codebar">src/osm_layers.py</p>
+<pre class="code">layers = {
+  "okullar":    {"amenity": ["school"]},
+  "hastaneler": {"amenity": ["hospital"]},
+  "parklar":    {"leisure": ["park"]},
+  "kiyi":       {"natural": "coastline"},
+  ...
+}
+for name, tags in layers.items():
+    g = ox.features_from_polygon(poly, tags)
+    g.to_file(OUT, layer=name)
+
+roads = ox.graph_from_polygon(
+    poly, network_type="drive")</pre>
+</div>
+</div>
+<p class="foot">Trabzon land valuation · CME434</p>
+<aside>Here are two short excerpts from our code. On the left, Earth Engine: we take all Sentinel-2 images over Trabzon in the 2026 growing season with less than 30 percent cloud, mask the clouds and take the median. Then we compute NDVI from the near-infrared and red bands, and built-up index from short-wave infrared. Slope comes straight from the DEM with ee.Terrain.slope. On the right, OpenStreetMap through the osmnx library: a dictionary of tags defines each layer, such as schools, hospitals, parks and the coastline, and each one is saved into one GeoPackage. The road network is downloaded as a graph for road density. Because everything is scripted, the whole dataset can be rebuilt with one command.</aside>
+</section>

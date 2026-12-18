@@ -1,0 +1,30 @@
+<section id="training" class="alt">
+<p class="eyebrow">Training</p>
+<h2>Spatial cross-validation keeps neighbours apart</h2>
+<div class="row grow" style="gap:40px;align-items:stretch">
+<div class="stack" style="width:620px">
+<div class="card bar-m"><h3>Target</h3><p class="small">log(TL/m²): prices are skewed, the log makes errors relative.</p></div>
+<div class="card bar-p"><h3>Validation</h3><p class="small">The area is cut into 2 km × 2 km blocks. Five folds, each block entirely in train or test.</p></div>
+<div class="card bar-s"><h3>Search</h3><p class="small">3 models × 3 parameter sets = 9 trials, all scored on the same folds.</p></div>
+</div>
+<div class="grow" style="min-width:0">
+<p class="codebar">src/train.py</p>
+<pre class="code">y = np.log(df["unit_tl_m2"].values)
+
+def spatial_blocks(x, y, size=2000):
+    return (np.floor(x / size) * 100000
+            + np.floor(y / size))
+
+folds = GroupKFold(n_splits=5).split(
+    X, y, groups=spatial_blocks(x, y))
+for name, grid in PARAM_GRID.items():
+    for params in grid:
+        for tr, te in folds:
+            m = make_model(name, params)
+            m.fit(X.iloc[tr], y[tr])
+            oof[te] = m.predict(X.iloc[te])</pre>
+</div>
+</div>
+<p class="foot">Trabzon land valuation · CME434</p>
+<aside>We model the logarithm of price per square metre, because prices are strongly skewed and the log turns errors into percentages. For validation we cut the study area into two by two kilometre blocks; a block is either completely in the training set or completely in the test set. This is GroupKFold with the block id as the group, five folds. So the model is always tested on places it has not seen, which is what happens when it predicts a new neighbourhood. We tried three models, Random Forest, XGBoost and LightGBM, each with three parameter sets, and every trial is scored on exactly the same folds. The code on the right is a simplified excerpt of train.py.</aside>
+</section>

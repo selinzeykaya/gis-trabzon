@@ -1,0 +1,21 @@
+<section id="accuracy" class="alt">
+<p class="eyebrow">Reading the error</p>
+<h2>Three central listings double the RMSE</h2>
+<div class="row grow" style="gap:56px">
+<div>
+<img class="fig" src="/_blob/4e93e6fcc738fe879dc646150516e972" alt="Scatter plot of observed versus predicted price per m² on log axes; most points follow the diagonal, three commercial listings in central Ortahisar lie far below it, with much higher asking prices than predicted" style="width:686px;height:600px">
+</div>
+<div class="stack grow">
+<table class="data">
+<thead><tr><th></th><th>All 572</th><th>Without 3</th></tr></thead>
+<tbody>
+<tr><td>RMSE TL/m²</td><td>15,281</td><td class="hi">7,530</td></tr>
+<tr><td>R² TL</td><td>0.27</td><td class="hi">0.45</td></tr>
+<tr><td>MAE TL/m²</td><td>4,721</td><td class="hi">3,922</td></tr>
+</tbody></table>
+<div class="card bar-p"><p class="small">The three are commercial plots in central Ortahisar asking 81,000 to 315,000 TL/m², while the model predicts about 31,000. Squared errors make them dominate RMSE; MAE and the log-scale R² are more honest summaries.</p></div>
+</div>
+</div>
+<p class="foot">Trabzon land valuation · CME434</p>
+<aside>This chart compares the asking price with the model’s prediction on log scales. Most listings follow the diagonal. Three points, in peach, sit far to the right and below it: commercial plots in the very centre of Ortahisar, in Pazarkapı, Kemerkaya and Cumhuriyet, asking between 81,000 and 315,000 lira per square metre. The model predicts about 31,000 for them. Because RMSE squares the errors, these three alone double it: without them RMSE drops from 15,281 to 7,530 and R-squared in lira rises from 0.27 to 0.45. We keep them in the data because they are real listings, but we report MAE and the log-scale R-squared as the main accuracy figures.</aside>
+</section>

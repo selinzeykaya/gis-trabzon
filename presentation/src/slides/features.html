@@ -1,0 +1,33 @@
+<section id="features" class="alt">
+<p class="eyebrow">Building the layers</p>
+<h2>26 features describe every location</h2>
+<div class="row grow" style="align-items:stretch">
+<div class="card grow bar-m"><h3>Satellite · Google Earth Engine</h3>
+<ul class="small">
+<li>Sentinel-2 median 2026: NDVI, NDBI, MNDWI</li>
+<li>Copernicus DEM 30 m: elevation, slope</li>
+<li>VIIRS night-time lights</li>
+<li>ESA WorldCover: land cover, built-up share</li>
+<li>JRC GHSL: built-up growth 2000 → 2020</li>
+</ul></div>
+<div class="card grow bar-p"><h3>Accessibility · OpenStreetMap</h3>
+<ul class="small">
+<li>Distance to centre (Atatürk Alanı), coast, airport</li>
+<li>Main roads, bus and transit stops</li>
+<li>Schools, university, hospitals</li>
+<li>Parks, markets, rivers</li>
+<li>Road density within 500 m</li>
+</ul></div>
+<div class="card grow bar-s"><h3>The listing itself</h3>
+<ul class="small">
+<li>Zoning group</li>
+<li>Floor-area ratio (KAKS)</li>
+<li>Height limit (gabari)</li>
+<li>Plot size (log m²)</li>
+<li>Title deed type</li>
+</ul></div>
+</div>
+<p class="small" style="margin-top:32px">All rasters are resampled to a common 30 m grid in UTM 37N (EPSG:32637); distances are computed in metres.</p>
+<p class="foot">Trabzon land valuation · CME434</p>
+<aside>For every listing and every map cell we compute 26 features in three families. From satellites, through Google Earth Engine, we take vegetation, built-up and water indices from Sentinel-2, elevation and slope from the Copernicus DEM, night-time lights from VIIRS, land cover from ESA WorldCover and built-up growth from GHSL. From OpenStreetMap we measure distances to the centre, the coast, the airport, roads, transit, schools, the university, hospitals, parks, markets and rivers, plus road density. And from the listing itself we keep zoning, floor-area ratio, height limit, plot size and title deed type. Everything is on the same 30 metre grid in UTM zone 37 North.</aside>
+</section>

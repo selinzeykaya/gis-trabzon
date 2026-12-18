@@ -1,0 +1,23 @@
+<section id="shap">
+<p class="eyebrow">Explaining the model</p>
+<h2>What drives land value? SHAP answers</h2>
+<div class="row grow" style="gap:56px">
+<div>
+<img class="fig" src="/_blob/0e8b4831e68b0459c14386a424fb398a" alt="SHAP summary plot of the XGBoost model: plot size, night-time lights, slope, distance to school and distance to hospital have the largest effects on predicted price" style="width:505px;height:600px">
+</div>
+<div class="stack grow">
+<table class="data">
+<thead><tr><th>Feature</th><th>Mean |SHAP|</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td>Plot size (log m²)</td><td>0.237</td><td>Larger plot → lower TL/m²</td></tr>
+<tr><td>Night-time lights</td><td>0.233</td><td>Brighter, urban → higher</td></tr>
+<tr><td>Slope</td><td>0.178</td><td>Steeper → lower</td></tr>
+<tr><td>Distance to school</td><td>0.120</td><td>Farther → lower</td></tr>
+<tr><td>Distance to hospital</td><td>0.091</td><td>Farther → lower</td></tr>
+</tbody></table>
+<div class="card bar-s"><p class="small">Floor-area ratio and height limit rank near the bottom: most listings simply do not report them.</p></div>
+</div>
+</div>
+<p class="foot">Trabzon land valuation · CME434</p>
+<aside>To open the black box we used SHAP values, which split each prediction into the contribution of every feature. The five strongest drivers are plot size, night-time lights, slope, distance to a school and distance to a hospital. The directions make sense: a large plot has a lower price per square metre; brighter, more urban places are more expensive; steep land is cheaper in Trabzon’s hilly terrain; and being far from schools and hospitals lowers the value. Floor-area ratio and height limit should matter in theory, but they rank low because most listings leave them empty.</aside>
+</section>

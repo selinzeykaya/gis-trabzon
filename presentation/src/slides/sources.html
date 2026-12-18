@@ -1,0 +1,20 @@
+<section id="sources">
+<p class="eyebrow">How we found the data</p>
+<h2>Real listings from two property portals</h2>
+<div class="flow" style="align-items:stretch;margin-bottom:40px">
+<div class="step rise"><p class="num">1,115</p><p class="num-label">raw “land for sale” listings collected on 9 December 2026</p></div>
+<p class="arrow" style="align-self:center">›</p>
+<div class="step rise d1"><p class="num">992</p><p class="num-label">unique listings after removing 123 duplicates within and across sites</p></div>
+<p class="arrow" style="align-self:center">›</p>
+<div class="step rise d2"><p class="num">665</p><p class="num-label">inside Ortahisar, Akçaabat and Yomra</p></div>
+<p class="arrow" style="align-self:center">›</p>
+<div class="step rise d3"><p class="num">572</p><p class="num-label">clean listings used to train the model</p></div>
+</div>
+<div class="row">
+<div class="card grow"><h3>Sources</h3><p class="small">Emlakjet (802 listings) and Hepsiemlak (190). When a listing appeared on both, we kept one record.</p></div>
+<div class="card grow"><h3>Coordinates</h3><p class="small">697 listings placed on the TKGM cadastral parcel centroid, the rest on the listing’s map pin.</p></div>
+<div class="card grow"><h3>Privacy</h3><p class="small">Listing numbers, URLs and parcel numbers stay in a private appendix; the public data uses a project id.</p></div>
+</div>
+<p class="foot">Trabzon land valuation · CME434</p>
+<aside>We collected listings from Emlakjet and Hepsiemlak on the 9th of December. We started with 1,115 records; 123 were duplicates, either the same listing twice on one site or the same parcel on both sites, so 992 unique listings remained. 665 of them are inside our three districts, and after cleaning, 572 are used by the model. For location, we used the cadastral parcel centroid from TKGM where we could, which is 697 listings, and the listing’s own map pin otherwise. Listing numbers and URLs are kept private; they are only in the confidential appendix of our report.</aside>
+</section>

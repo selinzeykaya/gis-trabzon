@@ -1,0 +1,23 @@
+<section id="cleaning" class="alt">
+<p class="eyebrow">Data cleaning</p>
+<h2>Six rules took us from 665 to 572 listings</h2>
+<div class="row grow" style="gap:64px">
+<table class="data grow">
+<thead><tr><th>Rule</th><th>Removed</th></tr></thead>
+<tbody>
+<tr><td>Listing older than 12 months</td><td>62</td></tr>
+<tr><td>Plot has a building on it</td><td>22</td></tr>
+<tr><td>Area smaller than 100 m²</td><td>3</td></tr>
+<tr><td>Area clearly mistyped</td><td>1</td></tr>
+<tr><td>Price below 50 TL/m²</td><td>1</td></tr>
+<tr><td>Extreme price within its zoning group (IQR)</td><td>5</td></tr>
+<tr><td class="hi"><b>Total removed</b></td><td class="hi"><b>93</b></td></tr>
+</tbody></table>
+<div class="stack" style="width:640px">
+<div class="card bar-m"><h3>Why so careful?</h3><p class="small">An asking price is not a sale price. Old, built-on or mistyped listings would teach the model the wrong thing.</p></div>
+<div class="card bar-p"><h3>Nothing is deleted</h3><p class="small">Every removed listing keeps its reason in the column <b>eleme_nedeni</b>, so the cleaning can be checked and reversed.</p></div>
+</div>
+</div>
+<p class="foot">Trabzon land valuation · CME434</p>
+<aside>Inside our three districts we had 665 listings. We applied six cleaning rules. Most removals, 62, were listings older than a year, because land prices in Turkey change quickly. 22 plots had a building on them, so the price was not for land alone. A few had impossible areas or prices, and five were extreme outliers within their own zoning group, found with the interquartile range rule. We never delete these rows; each one keeps the reason it was removed, so anyone can check our decisions.</aside>
+</section>

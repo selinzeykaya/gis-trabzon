@@ -1,0 +1,21 @@
+<section id="moran">
+<p class="eyebrow">Spatial analysis</p>
+<h2>Prices cluster in space: Moran’s I = 0.53</h2>
+<div class="row grow" style="gap:56px">
+<div class="grow">
+<img class="fig" src="/_blob/21bab488ddfd5e5691f87c49d0163ec4" alt="LISA cluster map of listing prices in Trabzon: high-high clusters along the central coast of Ortahisar, low-low clusters inland and in Yomra" style="width:652px;height:600px">
+</div>
+<div class="stack" style="width:560px">
+<div class="card bar-m"><p class="num" style="color:var(--mustard-text)">0.532</p><p class="num-label">Global Moran’s I on log price, z = 28.6, p = 0.001 (KNN, k = 8)</p></div>
+<table class="data"><tbody>
+<tr><td>High–High</td><td>131</td></tr>
+<tr><td>Low–Low</td><td>106</td></tr>
+<tr><td>High–Low</td><td>15</td></tr>
+<tr><td>Low–High</td><td>10</td></tr>
+<tr><td>Not significant</td><td>310</td></tr>
+</tbody></table>
+</div>
+</div>
+<p class="foot">Trabzon land valuation · CME434</p>
+<aside>Before training, we tested whether prices are spatially clustered. Global Moran’s I on the log price is 0.53 with a z-score of 28.6, so nearby listings have very similar prices; this is far from random. The local version, LISA, shows where: high-high clusters along the central coast of Ortahisar, low-low clusters inland and in Yomra. This has an important consequence for validation: if we split training and test data randomly, neighbours would leak information. That is why we use spatial cross-validation on the next slide.</aside>
+</section>

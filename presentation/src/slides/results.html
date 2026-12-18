@@ -1,0 +1,17 @@
+<section id="results">
+<p class="eyebrow">Training scores</p>
+<h2>Three models, almost the same accuracy</h2>
+<table class="data">
+<thead><tr><th>Model (best trial)</th><th>R² log</th><th>R² TL</th><th>RMSE TL/m²</th><th>MAE TL/m²</th><th>Median % error</th></tr></thead>
+<tbody>
+<tr><td class="hi">XGBoost · chosen</td><td class="hi">0.645</td><td class="hi">0.266</td><td class="hi">15,281</td><td class="hi">4,721</td><td class="hi">38%</td></tr>
+<tr><td>Random Forest</td><td>0.642</td><td>0.274</td><td>15,195</td><td>4,602</td><td>36%</td></tr>
+<tr><td>LightGBM</td><td>0.639</td><td>0.280</td><td>15,140</td><td>4,705</td><td>39%</td></tr>
+</tbody></table>
+<div class="row" style="margin-top:40px;align-items:stretch">
+<div class="card grow bar-m"><h3>Chosen parameters</h3><p class="small">XGBoost, trial 2: 600 trees, learning rate 0.03, max depth 4, subsample 0.8, column sample 0.7</p></div>
+<div class="card grow bar-s"><h3>Why XGBoost?</h3><p class="small">Highest R² on the log scale, our selection metric. All nine trials and their parameters are in the app’s download ZIP.</p></div>
+</div>
+<p class="foot">Trabzon land valuation · CME434</p>
+<aside>These are the out-of-fold scores of the best trial of each model, so every number comes from places the model did not see during training. The three models are very close; XGBoost has the highest R-squared on the log scale, 0.645, which was our selection metric, so it is the model in the app. Its parameters are 600 trees with a small learning rate of 0.03 and shallow trees of depth 4, which helps against overfitting with only 572 listings. In Turkish lira, the mean absolute error is about 4,700 lira per square metre and the median error is 38 percent. The next slide explains why RMSE looks so much larger.</aside>
+</section>
